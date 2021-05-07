@@ -24,8 +24,11 @@ The versions matrix currently is:
 |PHP|NodeJS|
 |---|------|
 |8.0|16.x  |
+|8.0|14.x  |
 |7.4|14.x  |
+|7.4|12.x  |
 |7.3|12.x  |
+|7.3|10.x  |
 
 If you want different versions, you can build locally the image passing expected arguments like:
 `docker-compose build --build-arg PHP_VERSION=7.4 --build-arg NODE_VERSION=12 --pull`
