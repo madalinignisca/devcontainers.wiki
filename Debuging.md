@@ -3,7 +3,7 @@
 Simply use F5 with the default launch configurations. Works out of the box.
 
 ## PHPStorm or any other IDE, including Visual Studio Code without Remote Containers
-! Important - project must be in localhost with project folder mounted in `/projects/workspace`. Do not forget to set your mappings.
+>> ! Important - project must be in localhost with project folder mounted in `/projects/workspace`. Do not forget to set your mappings.
 Run your scripts using the aliases `phpdbgreq` or `phpdbgcli`.
 
 Debuging web requests for Laravel: `phpdbgreq artisan serve --host=0.0.0.0`
