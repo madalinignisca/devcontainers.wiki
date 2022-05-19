@@ -5,6 +5,13 @@ Prestashop, Opencart project with any NodeJS and PHP version.
 
 ## Getting started:
 
+*Using the generator (WSL, Linux and MacOS):*
+Download or copy generator.sh to a directory in your PATH and make it executable. Rename it how you want.
+In the folder with your projects, run the generator. It will create a new directory with minimum needed.
+You can version it and share with your team.
+It will soon support a self-update option.
+
+*Old method, totally not recommended*
 [Download a zip of this repo](https://github.com/madalinignisca/devcontainers/archive/master.zip)
 (clone only for contributions).
 
