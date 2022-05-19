@@ -11,51 +11,21 @@ In the folder with your projects, run the generator. It will create a new direct
 You can version it and share with your team.
 It will soon support a self-update option.
 
-*Old method, totally not recommended*
-[Download a zip of this repo](https://github.com/madalinignisca/devcontainers/archive/master.zip)
-(clone only for contributions).
-
-Rename the directory with something suitable for your project
-(will be used by docker as a namespace!)
-
-Change name in `.devcontainer/devcontainer.json` for your project.
-(This will keep your projects storage isolated between them)
-
-### IMPORTANT
-Set the exact tag you want for the `16nsk/devcontainers` image in `docker-compose.yml`
-Examples:
-- `16nsk/devcontainers:8.0-16` will run latest image with PHP 8.0 and NodeJS 16.x
-- `16nsk/devcontainers:7.4-14` will run latest image with PHP 7.4 and NodeJS 14.x
-
 The versions matrix currently is:
-|PHP|NodeJS|
-|---|------|
-|8.0|16.x  |
-|8.0|14.x  |
-|7.4|14.x  |
-|7.4|12.x  |
-|7.3|12.x  |
-|7.3|10.x  |
+|PHP|NodeJS|Ubuntu|
+|---|------|------|
+|8.1|18.x  |22.04 |
+|8.1|16.x  |22.04 |
+|8.0|16.x  |20.04 |
+|8.0|14.x  |20.04 |
+|7.4|14.x  |20.04 |
+|7.4|12.x  |20.04 |
 
-If you want different versions, you can build locally the image passing expected arguments like:
-`docker-compose build --build-arg PHP_VERSION=7.4 --build-arg NODE_VERSION=12 --pull`
-
-Uncomment/add needed services in `docker-compose.yml`.
-Tweak the cpu and memory limits to your needs. The defaults are sensible enough for Laravel, Drupal, Magento, Prestashop
-on medium to large applications. I've provided them, as I sometimes had problems when using multiple databases and an
-elasticsearch instance at same time on 16GB of ram.
-
-Do not change the `docker-compose.yml` version to 3.x, unless you run SWARM locally, in which case you need to
-change resource limits to new syntax. Using 3.x would have complicated resource limitations, as most people do not
-enable SWARM locally.
-
-You need to have [Docker](https://docs.docker.com/get-docker/)
-installed and working on your computer,
-remote can also be used, this setup does not use local volume binds.
+You need to have [Docker](https://docs.docker.com/get-docker/) installed and working on your computer, remote can also be used, this setup does not use local volume binds.
 
 _A note on remote docker_: Windows and MacOS Docker, probably not wanted by who want to run Visual Studio Code on a light computer
 and connect to a monster server, so you should look to install docker-cli using [Chocolatey](https://chocolatey.org/) on Windows
-and [Brew](https://brew.sh/) on MacOS. Make sure `docker-compose` is installed!
+and [Brew](https://brew.sh/) on MacOS. Make sure `docker-compose` or Compose v2 is installed!
 
 _One time_: Generate your [ssh key](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent),
 but follow next for ssh-agent.
@@ -65,7 +35,7 @@ VSCode will automatically use ssh keys if were previously generated locally and 
 (this is nice, as VSCode automates usage of your git and ssh stuff and you do not have to do it on each new project)
 
 _Optional_: Setup git in your host machine and set all global configuration (Like your name, email, gpg etc.).
-Visual Studio Code will synchronise them with any project you will work using this.
+Visual Studio Code will synchronize them with any project you will work using this.
 
 **Open it in Visual Studio Code.**
 
@@ -77,26 +47,11 @@ _Optional_: Install [Git](https://git-scm.com/) and make
 
 Enjoy :)
 
-_Optional_: To use [Prettier](https://prettier.io/) with php once you have your project setup, run
-`npm install --save-dev prettier @prettier/plugin-php`
-to install the php plugin for the extension to consume it. Config your settings as you like.
-
 _Add another related project/folder to the workspace_: in `/projects` create a folder for the additional project and add this folder to the workspace
 in Visual Studio Code like you do for local. I use this setup to have the frontend main client in the main `/projects/workspace` folder and
-`/projects/api` for the api as an example.
+`/projects/api` for the api as an example. VSCode allows quickly to reopen this workspaces from the File menu.
 
-_Advanced extra settings_: Once a project has been initiated, the developer user folder is mounted as a docker volume.
-If you need to make changes in the configuration of devcontainer that should change the workspace,
-possible you might need to close the project, remove main container and the user volume.
-I usually did workspace settings changes or added new extensions in Visual Studio Code, and
-added them also in the devcontainer json file and did not need to remove the use volume for recreation.
-Changing the docker compose recipe requires only triggering a rebuild in Visual Studio Code from the remote extension
-options (click on bottom left icon of it and choose to rebuild).
-
-PS. Turn off services that might use 8000, 8080, 3000, 3306 or other ports on your local.
-This are needed for Docker to map ports in the containers.
-Or disable/change them in `docker-compose.yml` (left value is host to change, right is inside container - do not change the right one if unsure what you do),
-VSCode will ask you to open a new random port when you start a development server.
+PS. Turn off services that might use 8000, 8080, 3000, 3306 or other ports on your local. This are needed for Docker to map ports in the containers. Or better disable/change them in `docker-compose.yml` (left value is host to change, right is inside container - do not change the right one if unsure what you do), VSCode will ask you to open a new random port when you start a development server.
 
 ## Examples
 _(after you have started it)_
