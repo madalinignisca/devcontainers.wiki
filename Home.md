@@ -5,7 +5,7 @@ Prestashop, Opencart project with any NodeJS, Python and PHP version.
 
 ## Getting started:
 
-*Using the generator (WSL, Linux and MacOS):*
+### Using the generator (WSL, Linux and MacOS):
 
 _This is in process to be refactored_
 
@@ -14,7 +14,7 @@ In the folder with your projects, run the generator. It will create a new direct
 You can version it and share with your team.
 It will soon support a self-update option.
 
-*Manual mode*
+### Manual mode
 
 Copy the .devcontainer.json and docker-compose.yaml either to your project root, or a dedicated directory. Customize as you need.
 
