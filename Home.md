@@ -1,25 +1,22 @@
 Devcontainers or local Codespaces with optimizations for PHP and Nodejs development.
 
 Develop Laravel, Symfony, NestJS, SailsJS, WordPress, Drupal, Magento,
-Prestashop, Opencart project with any NodeJS and PHP version.
+Prestashop, Opencart project with any NodeJS, Python and PHP version.
 
 ## Getting started:
 
 *Using the generator (WSL, Linux and MacOS):*
+
+_This is in process to be refactored_
+
 Download or copy generator.sh to a directory in your PATH and make it executable. Rename it how you want.
 In the folder with your projects, run the generator. It will create a new directory with minimum needed.
 You can version it and share with your team.
 It will soon support a self-update option.
 
-The versions matrix currently is:
-|PHP|NodeJS|Ubuntu|
-|---|------|------|
-|8.1|18.x  |22.04 |
-|8.1|16.x  |22.04 |
-|8.0|16.x  |20.04 |
-|8.0|14.x  |20.04 |
-|7.4|14.x  |20.04 |
-|7.4|12.x  |20.04 |
+*Manual mode*
+
+Copy the .devcontainer.json and docker-compose.yaml either to your project root, or a dedicated directory. Customize as you need.
 
 You need to have [Docker](https://docs.docker.com/get-docker/) installed and working on your computer, remote can also be used, this setup does not use local volume binds.
 
